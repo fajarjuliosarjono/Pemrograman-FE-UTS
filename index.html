@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pendaftaran Mahasiswa Baru</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistem Pendaftaran Mahasiswa Baru</h1>
+        <nav>
+            <ul>
+                <li><a href="#pendaftaran" class="nav-link active">Pendaftaran</a></li>
+                <li><a href="#daftar-mahasiswa" class="nav-link">Daftar Mahasiswa</a></li>
+                <li><a href="#statistik" class="nav-link">Statistik</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section Pendaftaran -->
+        <section id="pendaftaran" class="section active">
+            <h2>Form Pendaftaran Mahasiswa Baru</h2>
+            <form id="form-mahasiswa" class="form-container">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap *</label>
+                    <input type="text" id="nama" name="nama" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nim">NIM *</label>
+                    <input type="text" id="nim" name="nim" required pattern="[0-9]{8,10}">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prodi">Program Studi *</label>
+                    <select id="prodi" name="prodi" required>
+                        <option value="">Pilih Program Studi</option>
+                        <option value="Teknik Informatika">Teknik Informatika</option>
+                        <option value="Sistem Informasi">Sistem Informasi</option>
+                        <option value="Teknik Komputer">Teknik Komputer</option>
+                        <option value="Manajemen">Manajemen</option>
+                        <option value="Akuntansi">Akuntansi</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="angkatan">Angkatan *</label>
+                    <input type="number" id="angkatan" name="angkatan" min="2020" max="2030" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Jenis Kelamin *</label>
+                    <div class="radio-group">
+                        <input type="radio" id="laki" name="gender" value="Laki-laki" required>
+                        <label for="laki">Laki-laki</label>
+                        <input type="radio" id="perempuan" name="gender" value="Perempuan" required>
+                        <label for="perempuan">Perempuan</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Minat Ekstrakurikuler</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="olahraga" name="minat" value="Olahraga">
+                        <label for="olahraga">Olahraga</label>
+                        <input type="checkbox" id="seni" name="minat" value="Seni">
+                        <label for="seni">Seni</label>
+                        <input type="checkbox" id="teknologi" name="minat" value="Teknologi">
+                        <label for="teknologi">Teknologi</label>
+                        <input type="checkbox" id="organisasi" name="minat" value="Organisasi">
+                        <label for="organisasi">Organisasi</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Daftar Mahasiswa</button>
+            </form>
+        </section>
+
+        <!-- Section Daftar Mahasiswa -->
+        <section id="daftar-mahasiswa" class="section">
+            <h2>Daftar Mahasiswa Terdaftar</h2>
+            
+            <div class="filter-container">
+                <input type="text" id="search" placeholder="Cari berdasarkan nama atau NIM...">
+                <select id="filter-prodi">
+                    <option value="">Semua Program Studi</option>
+                    <option value="Teknik Informatika">Teknik Informatika</option>
+                    <option value="Sistem Informasi">Sistem Informasi</option>
+                    <option value="Teknik Komputer">Teknik Komputer</option>
+                    <option value="Manajemen">Manajemen</option>
+                    <option value="Akuntansi">Akuntansi</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table id="table-mahasiswa">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>NIM</th>
+                            <th>Program Studi</th>
+                            <th>Angkatan</th>
+                            <th>Gender</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-mahasiswa">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section Statistik -->
+        <section id="statistik" class="section">
+            <h2>Statistik Pendaftaran</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Mahasiswa</h3>
+                    <p id="total-mahasiswa">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Program Studi Terpopuler</h3>
+                    <p id="prodi-populer">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Rata-rata Angkatan</h3>
+                    <p id="rata-angkatan">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Rasio Gender</h3>
+                    <p id="rasio-gender">-</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sistem Pendaftaran Mahasiswa Baru.</p>
+    </footer>
+
+    <!-- Modal Edit -->
+    <div id="modal-edit" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Edit Data Mahasiswa</h3>
+            <form id="form-edit">
+                <div class="form-group">
+                    <label for="edit-nama">Nama Lengkap</label>
+                    <input type="text" id="edit-nama" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-email">Email</label>
+                    <input type="email" id="edit-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-prodi">Program Studi</label>
+                    <select id="edit-prodi" required>
+                        <option value="Teknik Informatika">Teknik Informatika</option>
+                        <option value="Sistem Informasi">Sistem Informasi</option>
+                        <option value="Teknik Komputer">Teknik Komputer</option>
+                        <option value="Manajemen">Manajemen</option>
+                        <option value="Akuntansi">Akuntansi</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Update</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Error -->    
+    <div id="modal-error" class="modal">
+        <div class="modal-content error-modal">
+            <span class="close-error">&times;</span>
+            <h3>⚠️ Data Sudah Ada!</h3>
+            <p id="error-message"></p>
+            <button class="btn-primary" onclick="closeErrorModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
