@@ -363,11 +363,10 @@ function saveToTextFile() {
     
     console.log('Data yang akan disimpan ke file:', dataText);
     
-    // Dalam implementasi nyata, ini bisa menggunakan File API atau server
-    // Untuk demo, kita simpan di console
+    // Data di simpan di console
 }
 
-// Export data function (bonus feature)
+// Export data function
 function exportData() {
     const csvContent = "data:text/csv;charset=utf-8," 
         + "Nama,NIM,Email,Program Studi,Angkatan,Gender,Minat,Tanggal Daftar\n"
